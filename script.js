@@ -45,7 +45,12 @@
       lead_source: "diagnostic_form",
       business_type: type,
       business_goal: goal
-    });\n    const message = [
+    });
+    track("whatsapp_click", {
+      link_url: "https://wa.me/" + number,
+      link_text: "Diagnóstico inicial"
+    });
+    const message = [
       "Olá! Quero solicitar meu diagnóstico gratuito com a Performance Ads Digital.",
       "",
       `Tipo de negócio: ${type}.`,

@@ -1,5 +1,19 @@
 (() => {
   const number = "5583921605656";
+
+  // Mensuração de conversões no Google Analytics 4.
+  const track = (eventName, params = {}) => {
+    if (typeof window.gtag === "function") window.gtag("event", eventName, params);
+  };
+
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(link => {
+    link.addEventListener("click", () => {
+      track("whatsapp_click", {
+        link_url: link.href,
+        link_text: (link.textContent || link.getAttribute("aria-label") || "").trim().slice(0, 100)
+      });
+    });
+  });
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
@@ -27,7 +41,7 @@
     const goal = document.getElementById("business-goal").value;
     const city = document.getElementById("business-city").value.trim();
     if (!type || !goal) { form.reportValidity(); return; }
-    const message = [
+    track("generate_lead", {\n      lead_source: "diagnostic_form",\n      business_type: type,\n      business_goal: goal\n    });\n    const message = [
       "Olá! Quero solicitar meu diagnóstico gratuito com a Performance Ads Digital.",
       "",
       `Tipo de negócio: ${type}.`,

@@ -41,7 +41,11 @@
     const goal = document.getElementById("business-goal").value;
     const city = document.getElementById("business-city").value.trim();
     if (!type || !goal) { form.reportValidity(); return; }
-    track("generate_lead", {\n      lead_source: "diagnostic_form",\n      business_type: type,\n      business_goal: goal\n    });\n    const message = [
+    track("generate_lead", {
+      lead_source: "diagnostic_form",
+      business_type: type,
+      business_goal: goal
+    });\n    const message = [
       "Olá! Quero solicitar meu diagnóstico gratuito com a Performance Ads Digital.",
       "",
       `Tipo de negócio: ${type}.`,
